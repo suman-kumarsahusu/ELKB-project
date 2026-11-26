@@ -1,0 +1,20 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: demo
+  namespace: elkb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-p
+  template:
+    metadata:
+      labels:
+        app: demo-p 
+    spec:     
+     containers:
+      - name: demo
+        image: sumansahudockerhub/online:latest  
+        ports:
+         - containerPort: 3000
